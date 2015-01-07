@@ -1,3 +1,12 @@
+## OpenShift Cartridges
+
+Currently used and required cartridges for OpenShift:
+
+* Ruby (1.9)
+* MySQL
+* Redis (required by Sidekiq)
+* [Sidekiq](https://github.com/openshift-cartridges/openshift-origin-cartridge-sidekiq)
+
 ## Environment Variables
 
 Various services require environment variables to operate. These variables are loaded via [dotenv-deployment](https://github.com/bkeepers/dotenv-deployment), in the `.env` file in the root of the repository on production.
