@@ -9,11 +9,9 @@ Currently used and required cartridges for OpenShift:
 
 ## Environment Variables
 
-Various services require environment variables to operate. These variables are loaded via [dotenv-deployment](https://github.com/bkeepers/dotenv-deployment), in the `.env` file in the root of the repository on production.
+Various services require environment variables to operate. These variables are set via OpenShift's `rhc` tool.
 
-The alternative to using `.env` is setting them via OpenShift's command line utility, but I feel this is easier to manage. We'll see how it goes.
-
-### Resume Setup
+### Resumes
 
 Resumes are stored locally in development and on Google Drive in production using the [paperclip-googledrive](https://github.com/evinsou/paperclip-googledrive) gem.
 
