@@ -11,6 +11,14 @@ Currently used and required cartridges for OpenShift:
 
 Various services require environment variables to operate. These variables are set via OpenShift's `rhc` tool.
 
+### Bundler
+
+Bundler **must** be configured to exclude `development` and `test` gems at this time. Currently, production runs on Ruby 1.9.3 but local development supports 2.0.0, which causes Gem conflicts. However even after this is fixed, production shouldn't bundle development or test gems anyways.
+
+```bash
+BUNDLE_WITHOUT="development test"
+```
+
 ### Resumes
 
 Resumes are stored locally in development and on Google Drive in production using the [paperclip-googledrive](https://github.com/evinsou/paperclip-googledrive) gem.
