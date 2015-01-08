@@ -7,6 +7,15 @@ Currently used and required cartridges for OpenShift:
 * Redis (required by Sidekiq)
 * [Sidekiq](https://github.com/openshift-cartridges/openshift-origin-cartridge-sidekiq)
 
+## Production Branches
+
+By default, OpenShift apps use the `master` branch. However, for apps such as our staging app, we use the `develop` branch. However, Travis won't pick this up, and will try to deploy the `master` branch anyways.
+
+To resolve this, change the app's deployment branch.
+
+```bash
+$ rhc app-configure --deployment-branch develop -a staging
+```
 ## Environment Variables
 
 Various services require environment variables to operate. These variables are set via OpenShift's `rhc` tool.
