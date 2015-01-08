@@ -39,3 +39,11 @@ SMTP_PORT=""
 SMTP_USER_NAME=""
 SMTP_PASSWORD=""
 ```
+
+### Rollbar
+
+Rollbar captures and notifies of errors in production, and requires a server-side access token.
+
+```bash
+ROLLBAR_ACCESS_TOKEN=""
+```
