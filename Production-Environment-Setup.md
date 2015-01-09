@@ -16,6 +16,15 @@ To resolve this, change the app's deployment branch.
 ```bash
 $ rhc app-configure --deployment-branch develop -a staging
 ```
+
+## Sidekiq Daemon
+
+Currently, the Sidekiq cartridge doesn't run automatically like it should. As a result, the daemon must be started manually.
+
+```bash
+$ bundle exec sidekiq -d -L ~/app-root/logs/sidekiq_daemon.log
+```
+
 ## Environment Variables
 
 Various services require environment variables to operate. These variables are set via OpenShift's `rhc` tool.
