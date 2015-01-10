@@ -1,3 +1,7 @@
+## Deploying
+
+Travis will automatically deploy to staging or production based on the branch. Make sure to run `bundle exec rake db:migrate` if needed.
+
 ## OpenShift Cartridges
 
 Currently used and required cartridges for OpenShift:
