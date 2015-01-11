@@ -41,6 +41,15 @@ Bundler **must** be configured to exclude `development` and `test` gems at this 
 BUNDLE_WITHOUT="development test"
 ```
 
+## Devise
+
+Devise requires a secret and pepper key.
+
+```bash
+DEVISE_SECRET_KEY=""
+DEVISE_PEPPER=""
+```
+
 ### Resumes
 
 Resumes are stored locally in development and on Google Drive in production using the [paperclip-googledrive](https://github.com/evinsou/paperclip-googledrive) gem.
