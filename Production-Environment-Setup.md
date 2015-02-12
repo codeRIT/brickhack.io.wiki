@@ -9,7 +9,7 @@ Currently used and required cartridges for OpenShift:
 * Ruby (1.9)
 * MySQL
 * Redis (required by Sidekiq)
-* [Sidekiq](https://github.com/openshift-cartridges/openshift-origin-cartridge-sidekiq)
+* ~~[Sidekiq](https://github.com/openshift-cartridges/openshift-origin-cartridge-sidekiq)~~ **See below for manual startup**
 
 ## Production Branches
 
