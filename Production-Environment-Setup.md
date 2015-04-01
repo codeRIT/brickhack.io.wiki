@@ -29,6 +29,17 @@ Currently, the Sidekiq cartridge doesn't run automatically like it should. As a 
 $ bundle exec sidekiq -d -L ~/app-root/logs/sidekiq_daemon.log
 ```
 
+To check if sidekiq is running:
+
+```bash
+$ ps -ef | grep sidekiq | grep -v grep
+```
+
+To stop sidekiq:
+```bash
+$ ps -ef | grep sidekiq | grep -v grep | awk '{print $2}' | xargs kill -9
+```
+
 ## Environment Variables
 
 Various services require environment variables to operate. These variables are set via OpenShift's `rhc` tool.
