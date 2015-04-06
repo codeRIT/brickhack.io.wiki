@@ -21,6 +21,14 @@ To resolve this, change the app's deployment branch.
 $ rhc app-configure --deployment-branch develop -a staging
 ```
 
+## MySQL Timezone Tables (Groupdate)
+
+In order to support groupdate, timezone tables must be created.
+
+```bash
+mysql_tzinfo_to_sql /usr/share/zoneinfo | mysql -u $OPENSHIFT_MYSQL_DB_USERNAME -p mysql
+```
+
 ## Sidekiq Daemon
 
 Currently, the Sidekiq cartridge doesn't run automatically like it should. As a result, the daemon must be started manually.
