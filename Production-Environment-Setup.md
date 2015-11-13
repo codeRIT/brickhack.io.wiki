@@ -45,7 +45,16 @@ By default, Dokku apps use the `master` branch. However, for apps such as our st
 
 `git push dokku develop:master`
 
-## MySQL Timezone Tables (Groupdate)
+## MySQL
+
+### Database URL
+
+By default, dokku-mysql sets the `DATABASE_URL` to use `mysql://`, but rails needs `mysql2://`. To do this:
+
+1. Copy the current url: `dokku config:get brickhack-stage DATABASE_URL`
+2. Set the url, but replace `mysql` with `mysql2`: `dokku config:set brickhack-stage DATABASE_URL=...`
+
+### MySQL Timezone Tables (Groupdate)
 
 **Update: Looks like dokku-mysql has timezone information by default, so this shouldn't be necessary.**
 
