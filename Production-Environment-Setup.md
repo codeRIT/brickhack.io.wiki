@@ -112,3 +112,11 @@ Rollbar captures and notifies of errors in production, and requires a server-sid
 ```bash
 ROLLBAR_ACCESS_TOKEN=""
 ```
+
+### Skylight
+
+Skylight analyzes app performance and identifies pain points.
+
+```bash
+SKYLIGHT_AUTHENTICATION=""
+```
