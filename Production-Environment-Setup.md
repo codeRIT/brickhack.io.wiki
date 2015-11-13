@@ -19,6 +19,24 @@ dokku mysql:link brickhack-stage brickhack-stage
 dokku redis:create brickhack-stage
 dokku redis:link brickhack-stage brickhack-stage
 dokku sidekiq:activate brickhack-stage
+dokku config:set brickhack-stage \ [environment variables]
+```
+
+Where `[environment-variables]` is a list of all environment variables:
+
+```bash
+DEVISE_SECRET_KEY="" \
+GOOGLE_DRIVE_ACCESS_TOKEN="" \
+GOOGLE_DRIVE_CLIENT_ID="" \
+GOOGLE_DRIVE_CLIENT_SECRET="" \
+GOOGLE_DRIVE_PUBLIC_FOLDER_ID="" \
+GOOGLE_DRIVE_REFRESH_TOKEN="" \
+ROLLBAR_ACCESS_TOKEN="" \
+SECRET_TOKEN="" \
+SMTP_ADDRESS="" \
+SMTP_PASSWORD="" \
+SMTP_PORT="" \
+SMTP_USER_NAME=""
 ```
 
 ## Production Branches
