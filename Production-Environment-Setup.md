@@ -42,6 +42,18 @@ SMTP_USER_NAME="" \
 SKYLIGHT_AUTHENTICATION=""
 ```
 
+### Nginx Config
+
+Usually, there's no need to modify the nginx config for the apps. However, to do things like redirect `/gallery` to `/gallery/`, an nginx rule is needed.
+
+1. Create the directory /$DOKKU_ROOT/$APP/nginx.conf.d/
+2. Create a file inside the directory ending in `.conf`, such as `rewrites.conf`
+3. Add any rules to it, such as:
+
+```
+rewrite ^/gallery?$ http://$host/gallery/ permanent;
+```
+
 ## Production Branches
 
 By default, Dokku apps use the `master` branch. However, for apps such as our staging app, we use the `develop` branch. For this, we need to specify local & remote branches at the time we push:
