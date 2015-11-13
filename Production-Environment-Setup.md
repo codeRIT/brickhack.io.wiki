@@ -13,12 +13,12 @@ Currently used and required Dokku plugins (other than the defaults):
 ### Dokku Setup Steps
 
 ```bash
-$ dokku apps:create brickhack-stage
-$ dokku mysql:create brickhack-stage
-$ dokku mysql:link brickhack-stage brickhack-stage
-$ dokku redis:create brickhack-stage
-$ dokku redis:link brickhack-stage brickhack-stage
-$ dokku sidekiq:activate brickhack-stage
+dokku apps:create brickhack-stage
+dokku mysql:create brickhack-stage
+dokku mysql:link brickhack-stage brickhack-stage
+dokku redis:create brickhack-stage
+dokku redis:link brickhack-stage brickhack-stage
+dokku sidekiq:activate brickhack-stage
 ```
 
 ## Production Branches
