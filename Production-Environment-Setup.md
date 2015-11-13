@@ -9,6 +9,7 @@ Currently used and required Dokku plugins (other than the defaults):
 * [MySQL](https://github.com/dokku/dokku-mysql)
 * [Redis](https://github.com/dokku/dokku-redis) (required by Sidekiq)
 * [Sidekiq](https://github.com/bigboxsoftware/dokku-sidekiq)
+* [Deploy Hooks](https://github.com/mlomnicki/dokku-deploy-hooks)
 
 ### Dokku Setup Steps
 
@@ -25,6 +26,7 @@ dokku config:set brickhack-stage \ [environment variables]
 Where `[environment-variables]` is a list of all environment variables:
 
 ```bash
+ENVIRONMENT="" \
 DEVISE_SECRET_KEY="" \
 GOOGLE_DRIVE_ACCESS_TOKEN="" \
 GOOGLE_DRIVE_CLIENT_ID="" \
