@@ -10,6 +10,17 @@ Currently used and required Dokku plugins (other than the defaults):
 * [Redis](https://github.com/dokku/dokku-redis) (required by Sidekiq)
 * [Sidekiq](https://github.com/bigboxsoftware/dokku-sidekiq)
 
+### Dokku Setup Steps
+
+```bash
+$ dokku apps:create brickhack-stage
+$ dokku mysql:create brickhack-stage
+$ dokku mysql:link brickhack-stage brickhack-stage
+$ dokku redis:create brickhack-stage
+$ dokku redis:link brickhack-stage brickhack-stage
+$ dokku sidekiq:activate brickhack-stage
+```
+
 ## Production Branches
 
 By default, Dokku apps use the `master` branch. However, for apps such as our staging app, we use the `develop` branch. For this, we need to specify local & remote branches at the time we push:
