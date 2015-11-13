@@ -1,27 +1,24 @@
 ## Deploying
 
-Travis will automatically deploy to staging or production based on the branch. Make sure to run `bundle exec rake db:migrate` if needed.
+Travis will automatically deploy to staging or production based on the branch. Make sure to run `bundle exec rake db:migrate` if needed after deployment.
 
-## OpenShift Cartridges
+## Dokku 
 
-Currently used and required cartridges for OpenShift:
+Currently used and required Dokku plugins (other than the defaults):
 
-* Ruby (1.9)
-* MySQL
-* Redis (required by Sidekiq)
-* ~~[Sidekiq](https://github.com/openshift-cartridges/openshift-origin-cartridge-sidekiq)~~ See below for manual startup
+* [MySQL](https://github.com/dokku/dokku-mysql)
+* [Redis](https://github.com/dokku/dokku-redis) (required by Sidekiq)
+* [Sidekiq](https://github.com/bigboxsoftware/dokku-sidekiq)
 
 ## Production Branches
 
-By default, OpenShift apps use the `master` branch. However, for apps such as our staging app, we use the `develop` branch. However, Travis won't pick this up, and will try to deploy the `master` branch anyways.
+By default, Dokku apps use the `master` branch. However, for apps such as our staging app, we use the `develop` branch. For this, we need to specify local & remote branches at the time we push:
 
-To resolve this, change the app's deployment branch.
-
-```bash
-$ rhc app-configure --deployment-branch develop -a staging
-```
+`git push dokku develop:master`
 
 ## MySQL Timezone Tables (Groupdate)
+
+**Update: Looks like dokku-mysql has timezone information by default, so this shouldn't be necessary.**
 
 In order to support groupdate, timezone tables must be created.
 
@@ -29,44 +26,16 @@ In order to support groupdate, timezone tables must be created.
 mysql_tzinfo_to_sql /usr/share/zoneinfo | mysql -u $OPENSHIFT_MYSQL_DB_USERNAME -p mysql
 ```
 
-## Sidekiq Daemon
-
-Currently, the Sidekiq cartridge doesn't run automatically like it should. As a result, the daemon must be started manually.
-
-```bash
-$ bundle exec sidekiq -d -L ~/app-root/logs/sidekiq_daemon.log
-```
-
-To check if sidekiq is running:
-
-```bash
-$ ps -ef | grep sidekiq | grep -v grep
-```
-
-To stop sidekiq:
-```bash
-$ ps -ef | grep sidekiq | grep -v grep | awk '{print $2}' | xargs kill -9
-```
-
 ## Environment Variables
 
-Various services require environment variables to operate. These variables are set via OpenShift's `rhc` tool.
-
-### Bundler
-
-Bundler **must** be configured to exclude `development` and `test` gems at this time. Currently, production runs on Ruby 1.9.3 but local development supports 2.0.0, which causes Gem conflicts. However even after this is fixed, production shouldn't bundle development or test gems anyways.
-
-```bash
-BUNDLE_WITHOUT="development test"
-```
+Various services require environment variables to operate. These variables are set via Dokku's `dokku config:set ` tool.
 
 ## Devise
 
-Devise requires a secret and pepper key.
+Devise requires a secret key.
 
 ```bash
 DEVISE_SECRET_KEY=""
-DEVISE_PEPPER=""
 ```
 
 ### Resumes
@@ -75,7 +44,7 @@ Resumes are stored locally in development and on Google Drive in production usin
 
 1. Follow the instructions on [https://github.com/evinsou/paperclip-googledrive#google-drive-setup](https://github.com/evinsou/paperclip-googledrive#google-drive-setup) to retrieve the Client ID, Client Secret, Access Token, and Refresh Token.
 2. Retrieve the folder ID of the folder to upload resumes to, commonly found in the URL of Google Drive. Ensure this folder has public permissions set.
-3. Add the following lines to `.env`, filling in variables where appropriate:
+3. Add the following environment variables:
 
 ```bash
 GOOGLE_DRIVE_CLIENT_ID=""
