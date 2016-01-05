@@ -27,14 +27,13 @@ Where `[environment-variables]` is a list of all environment variables:
 
 ```bash
 ENVIRONMENT="" \
-DEVISE_SECRET_KEY="" \
 GOOGLE_DRIVE_ACCESS_TOKEN="" \
 GOOGLE_DRIVE_CLIENT_ID="" \
 GOOGLE_DRIVE_CLIENT_SECRET="" \
 GOOGLE_DRIVE_PUBLIC_FOLDER_ID="" \
 GOOGLE_DRIVE_REFRESH_TOKEN="" \
 ROLLBAR_ACCESS_TOKEN="" \
-SECRET_TOKEN="" \
+SECRET_KEY_BASE="" \
 SMTP_ADDRESS="" \
 SMTP_PASSWORD="" \
 SMTP_PORT="" \
@@ -83,14 +82,6 @@ mysql_tzinfo_to_sql /usr/share/zoneinfo | mysql -u $OPENSHIFT_MYSQL_DB_USERNAME 
 ## Environment Variables
 
 Various services require environment variables to operate. These variables are set via Dokku's `dokku config:set ` tool.
-
-## Devise
-
-Devise requires a secret key.
-
-```bash
-DEVISE_SECRET_KEY=""
-```
 
 ### Resumes
 
