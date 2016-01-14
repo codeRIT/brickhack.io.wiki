@@ -10,6 +10,7 @@ Currently used and required Dokku plugins (other than the defaults):
 * [Redis](https://github.com/dokku/dokku-redis) (required by Sidekiq)
 * [Sidekiq](https://github.com/bigboxsoftware/dokku-sidekiq)
 * [Deploy Hooks](https://github.com/mlomnicki/dokku-deploy-hooks)
+* ~~[dokku-git-rev](https://github.com/cjblomqvist/dokku-git-rev)~~ *Doesn't work...*
 
 ### Dokku Setup Steps
 
@@ -40,7 +41,8 @@ SMTP_PORT="" \
 SMTP_USER_NAME="" \ 
 SKYLIGHT_AUTHENTICATION="" \
 MLH_KEY="" \
-MLH_SECRET=""
+MLH_SECRET="" \
+DOKKU_DEPLOY_HOOKS_PREFIX=/app
 ```
 
 ### Nginx Config
@@ -118,6 +120,7 @@ Rollbar captures and notifies of errors in production, and requires a server-sid
 
 ```bash
 ROLLBAR_ACCESS_TOKEN=""
+ROLLBAR_ENV="" # staging or production
 ```
 
 ### Skylight
