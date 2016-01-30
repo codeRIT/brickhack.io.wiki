@@ -104,6 +104,14 @@ GOOGLE_DRIVE_REFRESH_TOKEN=""
 GOOGLE_DRIVE_PUBLIC_FOLDER_ID=""
 ```
 
+Then, update nginx's max upload size:
+```bash
+mkdir /home/dokku/myapp/nginx.conf.d/
+echo 'client_max_body_size 2M;' > /home/dokku/myapp/nginx.conf.d/upload.conf
+chown dokku:dokku /home/dokku/myapp/nginx.conf.d/upload.conf
+sudo dokku ps:restart myapp
+```
+
 ### SMTP Server
 
 Currently, mails are queued via Sidekiq and then sent by Mandrill's servers. The following environment variables will be required, all of which are provided in Mandrill's settings.
