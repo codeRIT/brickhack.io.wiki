@@ -28,11 +28,10 @@ Where `[environment-variables]` is a list of all environment variables:
 
 ```bash
 ENVIRONMENT="" \
-GOOGLE_DRIVE_ACCESS_TOKEN="" \
-GOOGLE_DRIVE_CLIENT_ID="" \
-GOOGLE_DRIVE_CLIENT_SECRET="" \
-GOOGLE_DRIVE_PUBLIC_FOLDER_ID="" \
-GOOGLE_DRIVE_REFRESH_TOKEN="" \
+AWS_BUCKET="" \
+AWS_ACCESS_KEY_ID="" \
+AWS_SECRET_ACCESS_KEY="" \
+AWS_REGION="" \
 ROLLBAR_ACCESS_TOKEN="" \
 ROLLBAR_ENV="" \
 SECRET_KEY_BASE="" \
@@ -90,21 +89,9 @@ Various services require environment variables to operate. These variables are s
 
 ### Resumes
 
-Resumes are stored locally in development and on Google Drive in production using the [paperclip-googledrive](https://github.com/evinsou/paperclip-googledrive) gem.
+Resumes are stored locally in development and on AWS in production.
 
-1. Follow the instructions on [https://github.com/evinsou/paperclip-googledrive#google-drive-setup](https://github.com/evinsou/paperclip-googledrive#google-drive-setup) to retrieve the Client ID, Client Secret, Access Token, and Refresh Token.
-2. Retrieve the folder ID of the folder to upload resumes to, commonly found in the URL of Google Drive. Ensure this folder has public permissions set.
-3. Add the following environment variables:
-
-```bash
-GOOGLE_DRIVE_CLIENT_ID=""
-GOOGLE_DRIVE_CLIENT_SECRET=""
-GOOGLE_DRIVE_ACCESS_TOKEN=""
-GOOGLE_DRIVE_REFRESH_TOKEN=""
-GOOGLE_DRIVE_PUBLIC_FOLDER_ID=""
-```
-
-Then, update nginx's max upload size:
+Update nginx's max upload size:
 ```bash
 mkdir /home/dokku/myapp/nginx.conf.d/
 echo 'client_max_body_size 2M;' > /home/dokku/myapp/nginx.conf.d/upload.conf
