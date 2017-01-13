@@ -42,7 +42,8 @@ SMTP_USER_NAME="" \
 SKYLIGHT_AUTHENTICATION="" \
 MLH_KEY="" \
 MLH_SECRET="" \
-DOKKU_DEPLOY_HOOKS_PREFIX=/app
+DOKKU_DEPLOY_HOOKS_PREFIX=/app \
+GOOGLESHEETS_KEY=""
 ```
 
 ### Nginx Config
@@ -134,4 +135,18 @@ My MLH provides us authentication & initial application information.
 ```bash
 MLH_KEY=""
 MLH_SECRET=""
+```
+
+### Google Sheets
+
+The Google Sheets API is used to grab up-to-date schedule information. To obtain an API key:
+
+1. Visit https://console.developers.google.com/apis/credentials
+2. In the "Create Credentials" dropdown, click "API Key"
+3. Go to the "Library" tab on the right
+4. Search for "Google Sheets" and enable the API
+
+
+```bash
+GOOGLESHEETS_KEY=""
 ```
