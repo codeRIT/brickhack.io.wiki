@@ -102,7 +102,7 @@ sudo dokku ps:restart myapp
 
 ### SMTP Server
 
-Currently, mails are queued via Sidekiq and then sent by Mandrill's servers. The following environment variables will be required, all of which are provided in Mandrill's settings.
+Currently, mails are queued via Sidekiq and then sent by Sparkpost's servers. The following environment variables will be required, all of which are provided in Sparkpost's settings.
 
 ```bash
 SMTP_ADDRESS=""
