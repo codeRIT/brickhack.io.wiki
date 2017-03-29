@@ -1,6 +1,6 @@
 ## Deploying
 
-Travis will automatically deploy to staging or production based on the branch. Make sure to run `bundle exec rake db:migrate` if needed after deployment.
+Travis will automatically deploy to staging or production based on the branch.
 
 ## Dokku 
 
