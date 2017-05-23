@@ -17,7 +17,7 @@ Currently used and required Dokku plugins (other than the defaults):
 ```bash
 dokku apps:create brickhack-stage
 dokku mysql:create brickhack-stage
-dokku mysql:link brickhack-stage brickhack-stage
+dokku mysql:link brickhack-stage brickhack-stage # WARNING: see "MySQL" section below before continuing
 dokku redis:create brickhack-stage
 dokku redis:link brickhack-stage brickhack-stage
 dokku sidekiq:activate brickhack-stage
