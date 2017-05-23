@@ -8,7 +8,6 @@ Currently used and required Dokku plugins (other than the defaults):
 
 * [MySQL](https://github.com/dokku/dokku-mysql)
 * [Redis](https://github.com/dokku/dokku-redis) (required by Sidekiq)
-* [Sidekiq](https://github.com/bigboxsoftware/dokku-sidekiq)
 * [Deploy Hooks](https://github.com/mlomnicki/dokku-deploy-hooks)
 * ~~[dokku-git-rev](https://github.com/cjblomqvist/dokku-git-rev)~~ *Doesn't work...*
 
@@ -21,7 +20,6 @@ dokku mysql:link brickhack-stage brickhack-stage
 # WARNING: see "MySQL" section below before continuing
 dokku redis:create brickhack-stage
 dokku redis:link brickhack-stage brickhack-stage
-dokku sidekiq:activate brickhack-stage
 dokku config:set brickhack-stage \ [environment variables]
 ```
 
@@ -102,7 +100,7 @@ sudo dokku ps:restart myapp
 
 ### SMTP Server
 
-Currently, mails are queued via Sidekiq and then sent by Sparkpost's servers. The following environment variables will be required, all of which are provided in Sparkpost's settings.
+Currently, emails are queued via Sidekiq and then sent by Sparkpost's servers. The following environment variables will be required, all of which are provided in Sparkpost's settings.
 
 ```bash
 SMTP_ADDRESS=""
