@@ -101,6 +101,16 @@ proxy_buffers   4 256k;
 proxy_busy_buffers_size   256k;
 ```
 
+### Resumes
+
+Support decently-sized resumes. 
+
+Create `upload.conf` with the following:
+
+```
+client_max_body_size 2M;
+```
+
 ### Gallery
 
 To do things like redirect `/gallery` to `/gallery/`, an nginx rule is needed.
@@ -145,14 +155,6 @@ Various services require environment variables to operate. These variables are s
 ### Resumes
 
 Resumes are stored locally in development and on AWS in production.
-
-Update nginx's max upload size:
-```bash
-mkdir /home/dokku/myapp/nginx.conf.d/
-echo 'client_max_body_size 2M;' > /home/dokku/myapp/nginx.conf.d/upload.conf
-chown dokku:dokku /home/dokku/myapp/nginx.conf.d/upload.conf
-sudo dokku ps:restart myapp
-```
 
 ### SMTP Server
 
