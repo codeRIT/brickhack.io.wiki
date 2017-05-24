@@ -20,6 +20,7 @@ dokku mysql:link brickhack-stage brickhack-stage
 # WARNING: see "MySQL" section below before continuing
 dokku redis:create brickhack-stage
 dokku redis:link brickhack-stage brickhack-stage
+dokku checks:disable brickhack-stage worker
 dokku config:set brickhack-stage \ [environment variables]
 ```
 
