@@ -118,14 +118,6 @@ ROLLBAR_ACCESS_TOKEN=""
 ROLLBAR_ENV="" # staging or production
 ```
 
-### Skylight
-
-Skylight analyzes app performance and identifies pain points.
-
-```bash
-SKYLIGHT_AUTHENTICATION=""
-```
-
 ### My MLH
 
 My MLH provides us authentication & initial application information.
