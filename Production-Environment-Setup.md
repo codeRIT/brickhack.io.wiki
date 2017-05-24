@@ -47,8 +47,18 @@ GOOGLESHEETS_KEY=""
 
 You can generate secrets via `bundle exec rake secret`
 
-Once all configuration is set, add Dokku as a remote & test the initial push!
+Once all configuration is set, add Dokku as a remote & run an initial deploy.
 
+### Initial deploy
+
+First, we have to disable our `CHECKS`. Since our initial deploy won't have a working database, our checks will fail and block deploys.
+
+On the server, run:
+```
+dokku checks:disable brickhack-stage web
+```
+
+Then, do a local deploy to Dokku (skipping Travis):
 ```bash
 git remote add dokku dokku@csh-cloud.oweb.co:brickhack-stage
 git push dokku master
@@ -56,12 +66,19 @@ git push dokku master
 
 By doing a test push locally, you'll be able to easily see the progress of the build and any errors. Debugging deploys via Travis leads to scrambled logs and excess build failing emails (for everyone).
 
-Once you're able to push locally, verify any configs for Travis (web UI and `.travis.yml`) and do a test deploy via Travis.
+Once this succeeds, return back to the server to re-enable our web checks and seed the now-prepared database.
+
+```
+dokku checks:enable brickhack-stage web
+dokku run brickhack-stage bin/rails db:seed
+```
 
 ### Validating initial deploy
 
 * Deploy should succeed without any red flags in the build log
 * Should be able to submit an application on the website & receive an immediate confirmation email
+
+If everything works, verify any configs for Travis (web UI and `.travis.yml`) and do a test deploy via Travis.
 
 ### Nginx Config
 
