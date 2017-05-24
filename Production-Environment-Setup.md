@@ -44,6 +44,22 @@ DOKKU_DEPLOY_HOOKS_PREFIX=/app \
 GOOGLESHEETS_KEY=""
 ```
 
+Once all configuration is set, add Dokku as a remote & test the initial push!
+
+```bash
+git remote add dokku dokku@csh-cloud.oweb.co:brickhack-stage
+git push dokku master
+```
+
+By doing a test push locally, you'll be able to easily see the progress of the build and any errors. Debugging deploys via Travis leads to scrambled logs and excess build failing emails (for everyone).
+
+Once you're able to push locally, verify any configs for Travis (web UI and `.travis.yml`) and do a test deploy via Travis.
+
+### Validating initial deploy
+
+* Deploy should succeed without any red flags in the build log
+* Should be able to submit an application on the website & receive an immediate confirmation email
+
 ### Nginx Config
 
 Usually, there's no need to modify the nginx config for the apps. However, to do things like redirect `/gallery` to `/gallery/`, an nginx rule is needed.
