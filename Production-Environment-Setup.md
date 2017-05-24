@@ -80,18 +80,38 @@ dokku run brickhack-stage bin/rails db:seed
 
 If everything works, verify any configs for Travis (web UI and `.travis.yml`) and do a test deploy via Travis.
 
-### Nginx Config
+## Nginx Config
 
-Usually, there's no need to modify the nginx config for the apps. However, to do things like redirect `/gallery` to `/gallery/`, an nginx rule is needed.
+Usually, there's no need to modify the nginx config for the apps. However, we have a few special cases.
 
-1. Create the directory /$DOKKU_ROOT/$APP/nginx.conf.d/
-2. Create a file inside the directory ending in `.conf`, such as `rewrites.conf`
-3. Add any rules to it (see below)
-4. Restart nginx: `dokku nginx:build-config $APP`
+1. Create the directory `/$DOKKU_ROOT/$APP/nginx.conf.d/` (eg `/home/dokku/brickhack-stage/nginx.conf.d/`)
+2. Add files ending in `.conf` (such as `rewrites.conf`) that you want loaded
+3. Restart nginx: `dokku nginx:build-config $APP`
+
+### Sidekiq
+
+Sidekiq's web UI will throw a 502 Gateway error out of the box on production. To fix this, [increase the nginx buffer size](https://github.com/mperham/sidekiq/issues/3143#issuecomment-248923576).
+
+Create `proxy_buffer.conf` with the following:
+
+```
+# Fix for Sidekiq web console
+proxy_buffer_size   128k;
+proxy_buffers   4 256k;
+proxy_busy_buffers_size   256k;
+```
+
+### Gallery
+
+To do things like redirect `/gallery` to `/gallery/`, an nginx rule is needed.
+
+Create a `rewrites.conf` with the following:
 
 ```
 rewrite ^/gallery?$ http://$host/gallery/ permanent;
 ```
+
+Don't forget to restart nginx after both of these files have been added: `dokku nginx:build-config $APP`
 
 ## Production Branches
 
