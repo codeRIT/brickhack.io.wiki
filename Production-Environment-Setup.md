@@ -44,6 +44,8 @@ DOKKU_DEPLOY_HOOKS_PREFIX=/app \
 GOOGLESHEETS_KEY=""
 ```
 
+You can generate secrets via `bundle exec rake secret`
+
 Once all configuration is set, add Dokku as a remote & test the initial push!
 
 ```bash
