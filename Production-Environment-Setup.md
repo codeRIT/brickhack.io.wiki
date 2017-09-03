@@ -8,7 +8,6 @@ Currently used and required Dokku plugins (other than the defaults):
 
 * [MySQL](https://github.com/dokku/dokku-mysql)
 * [Redis](https://github.com/dokku/dokku-redis) (required by Sidekiq)
-* [Deploy Hooks](https://github.com/mlomnicki/dokku-deploy-hooks)
 * ~~[dokku-git-rev](https://github.com/cjblomqvist/dokku-git-rev)~~ *Doesn't work...*
 
 ### Dokku Setup Steps
