@@ -14,6 +14,7 @@ Currently used and required Dokku plugins (other than the defaults):
 
 ```bash
 dokku apps:create brickhack-stage
+dokku config:set brickhack-stage MYSQL_DATABASE_SCHEME=mysql2
 dokku mysql:create brickhack-stage
 dokku mysql:link brickhack-stage brickhack-stage
 # WARNING: see "MySQL" section below before continuing
@@ -132,10 +133,15 @@ By default, Dokku apps use the `master` branch. However, for apps such as our st
 
 ### Database URL
 
-By default, dokku-mysql sets the `DATABASE_URL` to use `mysql://`, but rails needs `mysql2://`. To do this:
+By default, dokku-mysql sets the `DATABASE_URL` to use `mysql://`, but rails needs `mysql2://`.
 
+To fix this **before linking,** just run `dokku config:set brickhack-stage MYSQL_DATABASE_SCHEME=mysql2`.
+
+Otherwise if the database is already linked, you must manually update the URL:
 1. Copy the current url: `dokku config:get brickhack-stage DATABASE_URL`
 2. Set the url, but replace `mysql` with `mysql2`: `dokku config:set brickhack-stage DATABASE_URL=...`
+
+The [dokku-mysql README](https://github.com/dokku/dokku-mysql#changing-database-adapter) has more info on this as well.
 
 ### MySQL Timezone Tables (Groupdate)
 
