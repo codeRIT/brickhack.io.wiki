@@ -6,7 +6,9 @@ If you have any questions at all, please don't hesitate to reach out to [Stuart]
 
 ## Deploying
 
-Travis will automatically deploy to staging or production based on the branch.
+Travis will automatically deploy to staging or production based on the branch. 
+* `develop` branch -> `brickhack-stage` Dokku app
+* `master` branch -> `brickhack-prod` Dokku app
 
 ## Dokku 
 
