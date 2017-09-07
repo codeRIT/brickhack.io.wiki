@@ -1,3 +1,9 @@
+Below are steps & notes to get BrickHack's hosting infrastructure setup. This assumes you already have [Dokku](http://dokku.viewdocs.io/dokku/) running on a machine and can SSH into the box. DNS should likely be set up as well but isn't required for bare minimum functionality.
+
+For example purposes, we'll be talking about the `brickhack-stage` app, but the same goes for `brickhack-prod` (just with slightly different environment variable values).
+
+If you have any questions at all, please don't hesitate to reach out to [Stuart](https://github.com/sman591)! This doc is very much a work in progress but we want to keep it as up to date as possible.
+
 ## Deploying
 
 Travis will automatically deploy to staging or production based on the branch.
