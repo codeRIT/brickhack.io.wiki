@@ -17,7 +17,6 @@ dokku apps:create brickhack-stage
 dokku config:set brickhack-stage MYSQL_DATABASE_SCHEME=mysql2
 dokku mysql:create brickhack-stage
 dokku mysql:link brickhack-stage brickhack-stage
-# WARNING: see "MySQL" section below before continuing
 dokku redis:create brickhack-stage
 dokku redis:link brickhack-stage brickhack-stage
 dokku checks:disable brickhack-stage worker
