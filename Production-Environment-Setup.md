@@ -34,6 +34,7 @@ dokku config:set brickhack-stage \ [environment variables]
 Where `[environment-variables]` is a list of all environment variables:
 
 ```bash
+BUILDPACK_URL=https://github.com/heroku/heroku-buildpack-ruby.git \
 ENVIRONMENT="" \
 AWS_BUCKET="" \
 AWS_ACCESS_KEY_ID="" \
