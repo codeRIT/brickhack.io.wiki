@@ -16,7 +16,8 @@ Currently used and required Dokku plugins (other than the defaults):
 
 * [MySQL](https://github.com/dokku/dokku-mysql)
 * [Redis](https://github.com/dokku/dokku-redis) (required by Sidekiq)
-* ~~[dokku-git-rev](https://github.com/cjblomqvist/dokku-git-rev)~~ *Doesn't work...*
+* [dokku-rollbar](https://github.com/iloveitaly/dokku-rollbar) (Deploy tracking)
+* [dokku-git-rev](https://github.com/dokku-community/dokku-git-rev) (required by dokku-rollbar)
 
 ### Dokku Setup Steps
 
