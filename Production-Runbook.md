@@ -12,3 +12,17 @@ Every once in a while, it's good to purge all assets and regenerate only the cur
 2. From the shell, run `rails assets:clobber`. This will essentially rm -rf public/assets/
 3. Immediately after, run `rails assets:precompile`. This will regenerate the current assets.
 4. Exit the shell by entering `exit`. Dokku might not kill the temporary shell container otherwise.
+
+## Yearly website cycle
+
+Every year before the next round of BrickHack applications are accepted, the old users and questionnaires have to be purged.
+
+1. SSH into the Dokku VM, and `dokku enter brickhack-stage web`
+2. From the shell, run `rails tools:reset_questionnaires`. **This will delete all users and questionnaires.**
+
+One this command completes, you'll likely want to re-create an admin account and promote it to an admin.
+1. Create an account without completing an application
+2. From the same Dokku shell in Step 2, run `rails console`
+2. Run `User.last.update_attribute(:admin, true)`
+
+The alternate to this is just dropping & re-creating the database, but this benefits from keeping old bus lists & bulk emails in the database for reference and keeping school records & duplicate name resolution.
