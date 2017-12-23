@@ -212,3 +212,11 @@ The Google Sheets API is used to grab up-to-date schedule information. To obtain
 ```bash
 GOOGLESHEETS_KEY=""
 ```
+
+### Action Mailer Assets
+
+By default, all assets included in emails will be served from `https://brickhack.io`. However for staging, it is desirable to have staging assets used. To do so, set the environment variable:
+
+```bash
+RAILS_MAILER_DOMAIN="staging.brickhack.io
+```
