@@ -171,7 +171,7 @@ Resumes are stored locally in development and on AWS in production.
 
 Currently, emails are queued via Sidekiq and then sent by Sparkpost's servers.
 
-Create a Sparkpost API key with **Transmissions: Read/Write** and **Message Events: Read-only** permissions. SMTP is _not_ required, as email is sent over the Sparkpost API rather than SMTP.
+Create a Sparkpost API key with **Transmissions: Read/Write** and **Message Events: Read-only** permissions, limited to the production server's IP address. SMTP is _not_ required, as email is sent over the Sparkpost API rather than SMTP.
 
 ```bash
 SPARKPOST_API_KEY=""
