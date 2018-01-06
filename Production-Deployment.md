@@ -44,14 +44,11 @@ AWS_REGION="" \
 ROLLBAR_ACCESS_TOKEN="" \
 ROLLBAR_ENV="" \
 SECRET_KEY_BASE="" \
-SMTP_ADDRESS="" \
-SMTP_PASSWORD="" \
-SMTP_PORT="" \
-SMTP_USER_NAME="" \ 
 MLH_KEY="" \
 MLH_SECRET="" \
 DOKKU_DEPLOY_HOOKS_PREFIX=/app \
-GOOGLESHEETS_KEY=""
+GOOGLESHEETS_KEY="" \
+SPARKPOST_API_KEY=""
 ```
 
 You can generate secrets via `bundle exec rake secret`
@@ -170,15 +167,14 @@ Various services require environment variables to operate. These variables are s
 
 Resumes are stored locally in development and on AWS in production.
 
-### SMTP Server
+### E-mail
 
-Currently, emails are queued via Sidekiq and then sent by Sparkpost's servers. The following environment variables will be required, all of which are provided in Sparkpost's settings.
+Currently, emails are queued via Sidekiq and then sent by Sparkpost's servers.
+
+Create a Sparkpost API key with **Transmissions: Read/Write** and **Message Events: Read-only** permissions. SMTP is _not_ required, as email is sent over the Sparkpost API rather than SMTP.
 
 ```bash
-SMTP_ADDRESS=""
-SMTP_PORT=""
-SMTP_USER_NAME=""
-SMTP_PASSWORD=""
+SPARKPOST_API_KEY=""
 ```
 
 ### Rollbar
