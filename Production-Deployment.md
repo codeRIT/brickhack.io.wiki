@@ -228,3 +228,11 @@ By default, all assets included in emails will be served from `https://brickhack
 ```bash
 RAILS_MAILER_DOMAIN="staging.brickhack.io
 ```
+
+### Skylight
+
+Skylight provides detailed performance analytics for our app.
+
+```bash
+SKYLIGHT_AUTHENTICATION=""
+```
