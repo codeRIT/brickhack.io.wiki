@@ -5,7 +5,7 @@
 
 _This includes error responses_, so if the schedule is broken at 3:01pm, it'll stay broken until 4:01pm (there should be a user-friendly message to check back later during this time).
 
-Caching is ignored in development.
+Caching is ignored in development, unless a `tmp/caching-dev.txt` file exists (file content can be empty). This can be useful for testing the cache (see `config/development.rb` for details).
 
 ### API Access & Permissions
 
