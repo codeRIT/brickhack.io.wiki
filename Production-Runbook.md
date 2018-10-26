@@ -15,6 +15,8 @@ Every once in a while, it's good to purge all assets and regenerate only the cur
 
 ## Yearly website cycle
 
+### Clean out old data
+
 Every year before the next round of BrickHack applications are accepted, the old users and questionnaires have to be purged.
 
 1. SSH into the Dokku VM, and `dokku enter brickhack-stage web`
@@ -26,3 +28,13 @@ One this command completes, you'll likely want to re-create an admin account and
 2. Run `User.last.update_attribute(:admin, true)`
 
 The alternate to this is just dropping & re-creating the database, but this benefits from keeping old bus lists & bulk emails in the database for reference and keeping school records & duplicate name resolution.
+
+### Update old content & configuration
+
+Several pieces of content will need to be updated from previous years. These may include:
+
+1. `config/hackathon.yml` - dates, names, etc
+2. Other HTML in `app/views/` that may be year-specific
+3. Bus lists (https://brickhack.io/manage/bus_lists)
+4. Automated messages (https://brickhack.io/manage/messages)
+5. Static, automated messages in `app/views/mailer/`
