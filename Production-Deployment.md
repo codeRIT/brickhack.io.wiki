@@ -18,6 +18,7 @@ Currently used and required Dokku plugins (other than the defaults):
 * [Redis](https://github.com/dokku/dokku-redis) (required by Sidekiq)
 * [dokku-rollbar](https://github.com/iloveitaly/dokku-rollbar) (Deploy tracking)
 * [dokku-git-rev](https://github.com/dokku-community/dokku-git-rev) (required by dokku-rollbar)
+* [dokku-github-deployments](https://github.com/sman591/dokku-github-deployments) (Deploy tracking on GitHub)
 
 ### Dokku Setup Steps
 
@@ -48,7 +49,10 @@ MLH_KEY="" \
 MLH_SECRET="" \
 DOKKU_DEPLOY_HOOKS_PREFIX=/app \
 GOOGLESHEETS_KEY="" \
-SPARKPOST_API_KEY=""
+SPARKPOST_API_KEY="" \
+GITHUB_TOKEN="" \
+GITHUB_REPO="codeRIT/brickhack.io" \
+GITHUB_ENV=""
 ```
 
 You can generate secrets via `bundle exec rake secret`
