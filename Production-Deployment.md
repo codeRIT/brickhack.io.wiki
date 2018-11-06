@@ -55,7 +55,7 @@ GITHUB_REPO="codeRIT/brickhack.io" \
 GITHUB_ENV=""
 ```
 
-You can generate secrets via `bundle exec rake secret`
+`SECRET_KEY_BASE` (above) must be set to run a deploy. You can generate secrets via `bundle exec rake secret`. This "secret" is a 64-byte hexadecimal string (128 characters). You could also generate this with `head -c 64 /dev/urandom | xxd -ps -c 128` if you are on a standard Linux distribution.
 
 Once all configuration is set, add Dokku as a remote & run an initial deploy.
 
