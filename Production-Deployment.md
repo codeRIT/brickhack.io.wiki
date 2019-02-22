@@ -19,6 +19,7 @@ Currently used and required Dokku plugins (other than the defaults):
 * [dokku-rollbar](https://github.com/iloveitaly/dokku-rollbar) (Deploy tracking)
 * [dokku-git-rev](https://github.com/dokku-community/dokku-git-rev) (required by dokku-rollbar)
 * [dokku-github-deployments](https://github.com/sman591/dokku-github-deployments) (Deploy tracking on GitHub)
+* [dokku-letsencrypt](https://github.com/dokku/dokku-letsencrypt) (Free, automated SSL certificates)
 
 ### Dokku Setup Steps
 
