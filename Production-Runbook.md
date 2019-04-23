@@ -15,6 +15,15 @@ Every once in a while, it's good to purge all assets and regenerate only the cur
 
 ## Yearly website cycle
 
+### Back up old data
+
+1. SSH into the Dokku VM
+2. Run `dokku mysql:export brickhack-stage > brickhack-stage-YYYY-MM-DD.sql`, replacing YYYY-MM-DD with the current date
+3. The SQL backup file is now saved onto the VM
+4. To download it locally, you can copy it over SFTP with FileZilla or on the command line with SCP:
+```bash
+$ scp scp freedom.csh.rit.edu:/users/u22/stuart/classes/cs724-project/caches/deviation_migration.pickle /Users/stuart/dev/classes/cs724-project/caches/deviation_migration.pickle
+
 ### Clean out old data
 
 Every year before the next round of BrickHack applications are accepted, the old users and questionnaires have to be purged.
