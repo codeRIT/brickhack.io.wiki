@@ -22,7 +22,9 @@ Every once in a while, it's good to purge all assets and regenerate only the cur
 3. The SQL backup file is now saved onto the VM
 4. To download it locally, you can copy it over SFTP with FileZilla or on the command line with SCP:
 ```bash
-$ scp scp freedom.csh.rit.edu:/users/u22/stuart/classes/cs724-project/caches/deviation_migration.pickle /Users/stuart/dev/classes/cs724-project/caches/deviation_migration.pickle
+# On your local computer, which will save to your downloads folder
+$ scp username@csh-cloud.oweb.co:/home/username/brickhack-stage-YYYY-MM-DD.sql ~/Downloads/
+```
 
 ### Clean out old data
 
