@@ -40,12 +40,12 @@ User.delete_all
 School.where("questionnaire_count > 0").update_all(questionnaire_count: 0)
 ```
 
-One this command completes, you'll likely want to re-create an admin account and promote it to an admin.
+Once this command completes, you'll likely want to re-create an admin account and promote it to an admin.
 1. Create an account without completing an application
 2. From the same Dokku shell in Step 2, run `rails console`
 2. Run `User.last.update_attribute(:role, 'admin')`
 
-The alternate to this is just dropping & re-creating the database, but this benefits from keeping old bus lists & bulk emails in the database for reference and keeping school records & duplicate name resolution.
+The alternative to this is just dropping & re-creating the database, but this benefits from keeping old bus lists & bulk emails in the database for reference and keeping school records & duplicate name resolution.
 
 ### Update old content & configuration
 
